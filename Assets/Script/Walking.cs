@@ -3,6 +3,7 @@ using UnityEngine;
 using static UnityEditor.Searcher.SearcherWindow.Alignment;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.UI;
 
 public class Walking : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class Walking : MonoBehaviour
     public int maxhealth = 100;
     private int heath;
     private SpriteRenderer spriteRenderer;
+    public Image HealthImage;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -32,6 +34,7 @@ public class Walking : MonoBehaviour
         walking();
         Jump();
         SetAnimation(Horizontal);
+        HealthImage.fillAmount = heath / 100f;
 
     }
 
